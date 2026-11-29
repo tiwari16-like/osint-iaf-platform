@@ -1,0 +1,7 @@
+{
+  "name": "osint-iaf-worker-api",
+  "version": "1.0.0",
+  "description": "Native Cloudflare Worker Backend for MONK EYE OSINT Platform",
+  "main": "src/index.js",
+  "type": "module"
+}
