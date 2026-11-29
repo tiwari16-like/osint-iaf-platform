@@ -1,16 +1,14 @@
-export type PageId =
-  | "dashboard"
-  | "credibility"
-  | "feed"
-  | "media"
-  | "gis"
-  | "reports";
+// MONK EYE — Type definitions (aligned with backend Pydantic schemas)
+
+export type ModuleId = "m1" | "m2" | "m3" | "m4" | "m5";
+export type PageId = "dashboard" | "credibility" | "feed" | "media" | "gis" | "reports";
 
 export interface HealthStatus {
   status: string;
   service: string;
   environment?: string;
   database?: string;
+  assistant?: string;
   timestamp?: string;
 }
 
@@ -167,7 +165,7 @@ export interface GisFeature {
   id: string;
   geometry: {
     type: "Point";
-    coordinates: [number, number];
+    coordinates: [number, number]; // [longitude, latitude]
   };
   properties: GisFeatureProperties;
 }
@@ -234,4 +232,11 @@ export interface CommandDashboard {
     detail: string;
     timestamp: string;
   }[];
+}
+
+// Assistant
+export interface AssistantStatus {
+  enabled: boolean;
+  provider: string;
+  status: "disabled" | "not_configured" | "configured";
 }

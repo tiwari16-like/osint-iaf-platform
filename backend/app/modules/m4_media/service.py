@@ -13,6 +13,7 @@ import httpx
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
+from app.core.ssrf import validate_analyst_url
 from app.models.media import MediaAnalysisRecord
 from app.modules.m4_media.forensics import (
     VIDEO_EXTENSIONS,
@@ -285,6 +286,8 @@ def analyze_uploaded_media(
 
 def analyze_media_from_url(db: Session, payload: MediaUrlAnalyzeRequest) -> MediaAnalysisOut:
     """Download media from URL safely and run forensic analysis."""
+    # SSRF protection: validate the analyst-supplied URL before fetching
+    validate_analyst_url(payload.url)
     parsed = urlparse(payload.url)
     filename = payload.label or os.path.basename(parsed.path) or "remote_media.jpg"
 

@@ -1,0 +1,20 @@
+services:
+  monk-eye-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      PORT: 8000
+      DATABASE_URL: sqlite:////data/monk_eye.db
+      SEED_DEMO_DATA: "false"
+      CORS_ORIGINS: http://localhost:5173,https://YOUR-VERCEL-APP.vercel.app
+      N8N_CHAT_ENABLED: "false"
+    volumes:
+      - monk_eye_data:/data
+    restart: unless-stopped
+
+volumes:
+  monk_eye_data:

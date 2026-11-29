@@ -1,4 +1,10 @@
+/**
+ * MONK EYE — Central API service layer.
+ * All backend calls go through here. API base URL is configured via
+ * VITE_API_BASE_URL env variable (no secrets in env variables).
+ */
 import type {
+  AssistantStatus,
   CommandDashboard,
   CredibilityAssessment,
   GisGeoJsonResponse,
@@ -16,12 +22,15 @@ import type {
   WeightConfig,
 } from "../types";
 
+// In production, VITE_API_BASE_URL should be a relative path "" (same-origin)
+// or the backend's public URL. Never put secrets here.
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   try {
-    const response = await fetch(`${API_BASE_URL}${path}`, init);
+    const url = API_BASE_URL ? `${API_BASE_URL}${path}` : path;
+    const response = await fetch(url, init);
     if (!response.ok) {
       let detail = `${response.status} ${response.statusText}`;
       try {
@@ -39,6 +48,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   }
 }
 
+// System
 export function fetchHealth(): Promise<HealthStatus> {
   return apiFetch<HealthStatus>("/health");
 }
@@ -269,5 +279,28 @@ export function generateIntelBrief(payload: {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
+  });
+}
+
+// Assistant
+export function fetchAssistantStatus(): Promise<AssistantStatus> {
+  return apiFetch<AssistantStatus>("/api/v1/assistant/status");
+}
+
+export function sendAssistantMessage(payload: {
+  action?: string;
+  chatInput: string;
+  sessionId?: string;
+  metadata?: Record<string, string | number | boolean>;
+}): Promise<{ output?: string; text?: string; message?: string }> {
+  return apiFetch("/api/v1/assistant/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: payload.action ?? "sendMessage",
+      chatInput: payload.chatInput,
+      sessionId: payload.sessionId,
+      metadata: payload.metadata,
+    }),
   });
 }

@@ -1,3 +1,257 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ============================================================
+   MONK EYE — Narrative Field Design Tokens
+   ============================================================ */
+:root {
+  /* Core palette */
+  --me-abyss:   #080D14;
+  --me-ink:     #101923;
+  --me-panel:   #172330;
+  --me-border:  #263544;
+  --me-text:    #E8EEF3;
+  --me-muted:   #9AA9B8;
+
+  /* Signal colours */
+  --me-cyan:    #70D6D0;
+  --me-amber:   #E9B66B;
+  --me-vermil:  #E47761;
+  --me-blue:    #7C9FCB;
+
+  /* Typography stacks */
+  --me-font-display: 'Georgia', 'Times New Roman', serif;
+  --me-font-body:    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --me-font-mono:    'Cascadia Code', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Base reset for MONK EYE */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--me-abyss);
+  color: var(--me-text);
+  font-family: var(--me-font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: thin;
+  scrollbar-color: var(--me-border) var(--me-ink);
+}
+
+body {
+  background: var(--me-abyss);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--me-ink); }
+::-webkit-scrollbar-thumb { background: var(--me-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--me-muted); }
+
+/* Focus visible — accessible */
+:focus-visible {
+  outline: 2px solid var(--me-cyan);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: color-mix(in srgb, var(--me-cyan) 25%, transparent);
+  color: var(--me-text);
+}
+
+/* Typography utilities */
+.me-display {
+  font-family: var(--me-font-display);
+  letter-spacing: -0.02em;
+}
+.me-mono {
+  font-family: var(--me-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Narrative Field Utility Classes
+   ============================================================ */
+.me-panel {
+  background: var(--me-panel);
+  border: 1px solid var(--me-border);
+  border-radius: 10px;
+}
+.me-panel-ink {
+  background: var(--me-ink);
+  border: 1px solid var(--me-border);
+  border-radius: 10px;
+}
+.me-panel-abyss {
+  background: var(--me-abyss);
+  border: 1px solid var(--me-border);
+  border-radius: 8px;
+}
+
+/* Signal badge */
+.me-badge-cyan  { color: var(--me-cyan);   background: color-mix(in srgb, var(--me-cyan) 12%, transparent);   border: 1px solid color-mix(in srgb, var(--me-cyan) 35%, transparent); }
+.me-badge-amber { color: var(--me-amber);  background: color-mix(in srgb, var(--me-amber) 12%, transparent);  border: 1px solid color-mix(in srgb, var(--me-amber) 35%, transparent); }
+.me-badge-vermil{ color: var(--me-vermil); background: color-mix(in srgb, var(--me-vermil) 12%, transparent); border: 1px solid color-mix(in srgb, var(--me-vermil) 35%, transparent); }
+.me-badge-blue  { color: var(--me-blue);   background: color-mix(in srgb, var(--me-blue) 12%, transparent);   border: 1px solid color-mix(in srgb, var(--me-blue) 35%, transparent); }
+
+/* Transitions */
+.me-transition { transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Evidence Constellation SVG */
+.constellation-node {
+  cursor: pointer;
+  transition: filter 0.18s ease;
+}
+.constellation-node:hover,
+.constellation-node:focus-visible {
+  filter: drop-shadow(0 0 8px var(--me-cyan));
+}
+
+/* Input base style */
+.me-input {
+  background: var(--me-ink);
+  border: 1px solid var(--me-border);
+  border-radius: 6px;
+  color: var(--me-text);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-family: var(--me-font-body);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+.me-input:focus {
+  border-color: var(--me-cyan);
+}
+.me-input::placeholder {
+  color: var(--me-muted);
+  opacity: 0.7;
+}
+
+/* Button base */
+.me-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+.me-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.me-btn-primary {
+  background: color-mix(in srgb, var(--me-cyan) 20%, var(--me-panel));
+  color: var(--me-cyan);
+  border-color: color-mix(in srgb, var(--me-cyan) 40%, transparent);
+}
+.me-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--me-cyan) 30%, var(--me-panel));
+}
+.me-btn-amber {
+  background: color-mix(in srgb, var(--me-amber) 15%, var(--me-panel));
+  color: var(--me-amber);
+  border-color: color-mix(in srgb, var(--me-amber) 40%, transparent);
+}
+.me-btn-amber:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--me-amber) 25%, var(--me-panel));
+}
+.me-btn-danger {
+  background: color-mix(in srgb, var(--me-vermil) 15%, var(--me-panel));
+  color: var(--me-vermil);
+  border-color: color-mix(in srgb, var(--me-vermil) 40%, transparent);
+}
+.me-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--me-vermil) 25%, var(--me-panel));
+}
+.me-btn-ghost {
+  background: transparent;
+  color: var(--me-muted);
+  border-color: var(--me-border);
+}
+.me-btn-ghost:hover:not(:disabled) {
+  background: var(--me-panel);
+  color: var(--me-text);
+}
+
+/* Command Spine */
+.command-spine {
+  background: var(--me-ink);
+  border-right: 1px solid var(--me-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prototype disclaimer bar */
+.prototype-bar {
+  background: color-mix(in srgb, var(--me-amber) 10%, var(--me-abyss));
+  border-bottom: 1px solid color-mix(in srgb, var(--me-amber) 25%, transparent);
+  color: var(--me-amber);
+  font-family: var(--me-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 0.3rem 1rem;
+}
+
+/* Simulated data label */
+.simdata-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--me-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--me-amber);
+  background: color-mix(in srgb, var(--me-amber) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--me-amber) 30%, transparent);
+  border-radius: 3px;
+  padding: 0.1rem 0.5rem;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--me-panel) 25%,
+    var(--me-border) 50%,
+    var(--me-panel) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+}
+
+/* Map container */
+.maplibre-container {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}

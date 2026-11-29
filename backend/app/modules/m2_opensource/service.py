@@ -27,6 +27,7 @@ from app.modules.m2_opensource.nlp import (
     resolve_geo_context,
     tokenize,
 )
+from app.core.ssrf import validate_analyst_url
 from app.schemas.opensource import (
     IngestSummaryOut,
     ManualArticleAnalyzeRequest,
@@ -424,6 +425,8 @@ def get_overview(db: Session) -> OpensourceOverviewOut:
 
 def ingest_rss_feed(db: Session, payload: RssIngestRequest) -> IngestSummaryOut:
     """Fetch and parse live RSS/Atom feed; degrade gracefully if feed is offline/blocked."""
+    # SSRF protection: validate the analyst-supplied URL before fetching
+    validate_analyst_url(payload.feed_url)
     active_keywords = _active_watchlist_keywords(db)
     domain = _extract_domain(payload.feed_url, "rss.feed")
     source_name = payload.source_name.strip() if payload.source_name else domain
@@ -517,6 +520,7 @@ def analyze_manual_or_url(db: Session, payload: ManualArticleAnalyzeRequest) -> 
     mode = "manual"
 
     if not text_body and payload.url:
+        validate_analyst_url(payload.url)
         try:
             with httpx.Client(timeout=8.0, follow_redirects=True) as client:
                 resp = client.get(
