@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: monk-eye-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:////data/monk_eye.db
+      - key: CORS_ORIGINS
+        value: https://osint-iaf-platform.gouri-tiwaricse2024.workers.dev
+      - key: N8N_CHAT_ENABLED
+        value: "false"
+    disk:
+      name: monk-eye-data
+      mountPath: /data
+      sizeGB: 1
